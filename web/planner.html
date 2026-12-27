@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' blob: data:; media-src 'self'; connect-src 'self' https://campuspulse-bupt.xcisxc.chatgpt.site; form-action 'none'; base-uri 'none'"><title>校园脉搏 · Campus Pulse v2.3</title><link rel="stylesheet" href="./pulse.css"></head>
+<body><div id="shell">
+<aside id="nav"><div class="brand"><svg width="28" height="28" viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="#0a8064"/><path d="M4 17h6l4-10 5 18 3-8h6" stroke="white" stroke-width="2.4" fill="none" stroke-linejoin="round"/></svg>校园脉搏</div>
+<button id="new" data-i="edit">新建计划</button>
+<div class="muted">常用场景</div>
+<button data-case="0" data-i="clock">倒推最晚出发</button><button data-case="1" data-i="food">食堂排队试算</button><button data-case="2" data-i="book">自习与用餐</button>
+<div class="muted">校园</div><button id="poi" data-i="pin">地点核位</button><a href="./" data-i="grid">校园动态与工具</a>
+<div class="spacer"></div><a href="./trial.html" target="_blank" rel="noopener" data-i="check">匿名试用</a><small>Campus Pulse　v2.3</small></aside>
+<header><button id="toggle" data-i="menu" aria-label="菜单"></button><a href="./">← 校园地图</a><span class="spacer"></span><span id="clock"></span><select id="campus" aria-label="切换校区"><option value="west">西土城校区</option><option value="shahe">沙河校区</option></select></header>
+<main><section id="chat">
+<div id="scroll"><div id="welcome">
+<div class="spark" data-i="spark"></div><h1>今天，想去哪儿？</h1><p>告诉我想做的事和截止时间，我来算最晚几点出发。</p>
+<div id="templates"></div></div><div id="thread" aria-live="polite"></div></div>
+<div id="dock"><div id="follow" hidden><button>排队改为 10 分钟</button><button>提前 10 分钟到</button><button>最迟几点走？</button></div>
+<form id="ask"><textarea id="query" rows="2" maxlength="240" aria-label="告诉我你的计划" placeholder="例如，12:45 前要回图书馆，吃饭 25 分钟，最晚几点走？"></textarea><div><button type="button" id="adjust" data-i="sliders">调整条件</button><span class="spacer"></span><button id="send" data-i="send" aria-label="发送计划"></button></div></form>
+<small>设备端意图识别 · 高德步行估算 · 请核对入口与开放时段</small></div>
+</section>
+<section id="geo"><div class="row"><strong id="maptitle">校园地图</strong><span id="mapstate">正在请求高德</span><button id="expand" data-i="expand" aria-label="放大地图"></button></div>
+<div id="map"><img id="photo" alt="高德校园地图" hidden><svg id="trace" viewBox="0 0 800 540"></svg><div id="load">正在加载高德地图…</div></div>
+<div class="row under"><button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">＋</button><button id="locate" data-i="pin">核对地点</button><a id="openmap" target="_blank" rel="noreferrer">高德地图 ↗</a></div>
+<div id="mapbody"></div></section></main>
+<dialog id="modal"><div class="row"><strong id="mt"></strong><button id="close" aria-label="关闭">×</button></div><div id="content"></div></dialog>
+</div><script type="module" src="./chat.mjs?v=23"></script></body></html>
+
